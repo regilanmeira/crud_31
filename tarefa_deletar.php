@@ -19,6 +19,22 @@
     <?php
 
     // INICIAR A CODIFICAÇÃO A PARTIR DAQUI
+    //1º PASSO: Capturar o ID do registro que será excluido
+    $id = $_GET["id"];
+
+    //2º PASSO: Construir o comando SQL
+    $sql = $conexao->prepare("DELETE FROM tarefa WHERE id = ?");
+    $sql->bind_param("i",$id);
+
+    //3º PASSO: Executar o comando SQL
+    if ($sql->execute())
+        {
+            echo "<h1>Tarefa removida!</h1>";
+        }
+    else
+        {
+            echo "<h1>Erro!</h1>";
+        }
 
     ?>
 
